@@ -1,6 +1,6 @@
 :root {
     --color-bg: hsl(5, 5%, 95%);
-    --color-text: hsl(5, 5%, 5%);
+    --color-text: hsl(5, 5%, 20%);
     --color-hover: hsl(5, 5%, 90%);
     --color-border: hsl(5, 5%, 85%);
     --border: 0.1rem solid var(--color-border);
