@@ -12,8 +12,9 @@
 }
 
 @font-face {
-    font-family: STIX Two Text Regular;
+    font-family: STIX Two Text;
     src: url(fonts/STIXTwoText-Regular.woff2) format(woff2);
+    font-style: normal;
 }
 
 body {
@@ -23,7 +24,7 @@ body {
     background-image: url(images/grain.png);
     background-color: var(--color-bg);
     color: var(--color-text);
-    font-family: STIX Two Text Regular;
+    font-family: STIX Two Text;
     justify-content: center;
 }
 
