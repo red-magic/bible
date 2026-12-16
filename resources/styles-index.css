@@ -1,9 +1,9 @@
 :root {
-    --color-bg: hsl(5, 5%, 95%);
-    --color-text: hsl(5, 5%, 20%);
-    --color-hover: hsl(5, 5%, 90%);
-    --color-border: hsl(5, 5%, 85%);
-    --color-border-hover: hsl(5, 5%, 80%);
+    --color-bg: hsl(7.5, 7.5%, 97%);
+    --color-text: hsl(7.5, 7.5%, 15%);
+    --color-hover: hsl(7.5, 7.5%, 90%);
+    --color-border: hsl(7.5, 7.5%, 85%);
+    --color-border-hover: hsl(7.5, 7.5%, 80%);
 }
 
 * {
@@ -12,8 +12,8 @@
 }
 
 @font-face {
-    font-family: STIX Two Text;
-    src: url(fonts/STIXTwoText-Regular.woff2) format(woff2);
+    font-family: Gentium Book;
+    src: url(fonts/GentiumBook-Regular.woff2) format(woff2);
     font-style: normal;
 }
 
