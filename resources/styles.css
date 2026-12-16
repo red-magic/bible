@@ -3,6 +3,7 @@
     --color-text: hsl(7.5, 7.5%, 15%);
     --color-hover: hsl(7.5, 7.5%, 90%);
     --color-border: hsl(7.5, 7.5%, 85%);
+    --color-border-hover: hsl(7.5, 7.5%, 80%);
     --border: 0.1rem solid var(--color-border);
     --grain: url(images/grain.svg);
 }
@@ -24,15 +25,6 @@
     font-style: italic;
 }
 
-body {
-    display: grid;
-    grid-template-columns: 1fr minmax(min-content, 40rem) 1fr;
-    gap: 0 min(10rem, 10vw);
-    color: var(--color-text);
-    font-family: Gentium Book;
-    overflow-y: scroll;
-}
-
 body::before {
     content: "";
     position: fixed;
@@ -42,6 +34,25 @@ body::before {
     background-image: var(--grain);
     background-size: 256px 256px;
     background-blend-mode: normal;
+}
+
+body {
+    color: var(--color-text);
+    font-family: Gentium Book;
+}
+
+body:not(.menu) {
+    display: grid;
+    grid-template-columns: 1fr minmax(min-content, 40rem) 1fr;
+    gap: 0 min(10rem, 10vw);
+    overflow-y: scroll;
+}
+
+body.menu {
+    display: flex;
+    place-items: center;
+    justify-content: center;
+    height: 100vh;
 }
 
 h1, h2, h3 {
@@ -66,7 +77,7 @@ h3 {
     padding: 1rem;
 }
 
-nav {
+nav.ot, nav.nt {
     position: sticky;
     display: flex;
     flex-direction: column;
@@ -86,25 +97,25 @@ nav.nt {
     border-left: var(--border);
 }
 
-nav ol {
+nav.ot ol, nav.nt ol {
     padding: 1rem 0;
     border-top: var(--border);
     overflow-y: auto;
     scrollbar-width: thin;
 }
 
-nav li {
+nav.ot li, nav.nt li {
     white-space: nowrap;
 }
 
-nav a {
+nav.ot a, nav.nt a {
     padding: 0 1rem;
     display: block;
     color: var(--color-text);
     text-decoration: none;
 }
 
-nav a:hover {
+nav.ot a:hover, nav.nt a:hover {
     background: var(--color-hover);
 }
 
@@ -146,17 +157,52 @@ main img {
     width: 4rem;
 }
 
+body.menu table {
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+body.menu td {
+    padding: 1rem 0.5rem;
+    width: 6rem;
+    text-align: center;
+    border-bottom: var(--border);
+    white-space: nowrap;
+}
+
+body.menu td a {
+    padding: 0.5rem 1rem;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: var(--border);
+    border-radius: 0.2rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+body.menu td a:hover {
+    background: var(--color-hover);
+    border-color: var(--color-border-hover);
+}
+
+body.menu tr:last-child td {
+    border-bottom: none;
+}
+
 @media only screen and (max-width: 800px) {
     html {
         scrollbar-width: thin;
     }
 
-    body {
+    body:not(.menu) {
         grid-template-columns: auto;
         gap: 0;
     }
 
-    nav {
+    nav.ot, nav.nt {
         display: none;
     }
 
@@ -164,7 +210,7 @@ main img {
         overflow-y: auto;
     }
 
-    body.index nav {
+    body.index nav.ot, body.index nav.nt {
         display: flex;
         width: 100%;
     }
