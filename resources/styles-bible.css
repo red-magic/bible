@@ -4,6 +4,7 @@
     --color-hover: hsl(7.5, 7.5%, 90%);
     --color-border: hsl(7.5, 7.5%, 85%);
     --border: 0.1rem solid var(--color-border);
+    --grain: url(images/grain.svg);
 }
 
 * {
@@ -27,11 +28,20 @@ body {
     display: grid;
     grid-template-columns: 1fr minmax(min-content, 40rem) 1fr;
     gap: 0 min(10rem, 10vw);
-    background-image: url(images/grain.png);
-    background-color: var(--color-bg);
     color: var(--color-text);
     font-family: Gentium Book;
     overflow-y: scroll;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-bg);
+    background-image: var(--grain);
+    background-size: 256px 256px;
+    background-blend-mode: normal;
 }
 
 h1, h2, h3 {
@@ -45,8 +55,10 @@ h2 {
     position: sticky;
     top: 0;
     z-index: 1;
-    background-image: url(images/grain.png);
     background-color: var(--color-bg);
+    background-image: var(--grain);
+    background-size: 256px 256px;
+    background-blend-mode: normal;
     border-bottom: var(--border);
 }
 
